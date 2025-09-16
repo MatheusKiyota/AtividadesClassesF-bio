@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teste da Classe Produto</title>
+</head>
+<body>
+  <h1>Resultados da Classe Produto</h1>
+  <pre id="resultado"></pre>
+
+  <script>
+    class Produto {
+      constructor(nome, preco, quantidade) {
+        this.nome = nome;
+        this.preco = preco;
+        this.quantidade = quantidade;
+      }
+      valorTotal() {
+        let Valor = this.preco * this.quantidade;
+        return Valor;
+      }
+      atualizarQuant(quantidade) {
+        return (this.quantidade += quantidade);
+      }
+      verificarDisponibilidade() {
+        if (this.quantidade == 0) {
+          return "Não Há produtos!";
+        } else {
+          return "Há produtos!";
+        }
+      }
+      aplicarDesconto(preço) {
+        return this.preco - preço;
+      }
+      calcularPreçoTotal(numeroDeprodutos) {
+        return this.preco * numeroDeprodutos;
+      }
+      verificarDesconto(valorMinimo) {
+        if (this.preco <= valorMinimo) {
+          return "O produto está em promoção!";
+        } else {
+          return "O produto não está em promoção";
+        }
+      }
+      removerEstoque(qtdRemover) {
+        if (qtdRemover > this.quantidade) {
+          // Corrigido para realmente diminuir o estoque
+          return ("g) Quantidade inválida.");
+        } else {
+          this.quantidade -= qtdRemover; // atualiza o estoque
+          return (`g) Unidades removidas: ${qtdRemover} `);
+        }
+      }
+      aumentarPrecoPorcentual(porcentual) {
+        let aumento = (this.preco * porcentual) / 100;
+        return (this.preco += aumento);
+      }
+      calcularPrecoUnitario() {
+        if (this.quantidade > 0) {
+          return this.preco / this.quantidade;
+        } else {
+          return 0;
+        }
+      }
+      verificarEsoqMinimo(estoqueMin) {
+        if (estoqueMin < 5) {
+          return "Precisa-se repor o estoque!";
+        } else {
+          return "Não é necessário repor o estoque";
+        }
+      }
+      duplicarEstoque() {
+        return this.quantidade * 2;
+      }
+      calcularValorVenda(margemLucro) {
+        let lucro = this.preco * (margemLucro / 100);
+        return lucro + this.preco;
+      }
+      calcularValorTotalEstoque() {
+        return this.preco * this.quantidade;
+      }
+      verificarEstoqueBaixo(limiar) {
+        if (this.quantidade >= limiar) {
+          return "Estoque abaixo do limiar";
+        } else {
+          return "Estoque acima do limiar";
+        }
+      }
+      reiniciarEstoque() {
+        return (this.quantidade = 0);
+      }
+      reabastecerEstoque(repor) {
+        this.quantidade += repor;
+        return this.quantidade;
+      }
+      calcularValorMedio() {
+        if (this.quantidade == 0) {
+          return "Valor não compatível";
+        } else {
+          return this.preco / this.quantidade;
+        }
+      }
+      calcularImposto(imposto) {
+        return this.preco * (1 + imposto / 100);
+      }
+    }
+
+    // Produtos
+    let carburador = new Produto("Carburador", 400, 20);
+    let bateria = new Produto("Bateria", 250, 5);
+    let velaDeIgnicao = new Produto("Vela de Ignição", 30, 12);
+    let amortecedor = new Produto("Amortecedor", 180, 8);
+    let filtroDeAr = new Produto("Filtro de Ar", 20, 15);
+    let correiaDentada = new Produto("Correia Dentada", 40, 10);
+    let oleoDeMotor = new Produto("Óleo de Motor", 50, 20);
+    let discoDeFreio = new Produto("Disco de Freio", 120, 500);
+    let pastilhaDeFreio = new Produto("Pastilha de Freio", 100, 10);
+    let lampadaFarol = new Produto("Lâmpada Farol", 10, 25);
+    let liquidoDeArrefecimento = new Produto("Líquido de Arrefecimento", 15, 18);
+    let filtroDeOleo = new Produto("Filtro de Óleo", 25, 14);
+    let embreagem = new Produto("Embreagem", 200, 4);
+    let radiador = new Produto("Radiador", 300, 2);
+    let palhetaDoLimpador = new Produto("Palheta do Limpador", 15, 6);
+    let sensorDeOxigenio = new Produto("Sensor de Oxigênio", 80, 9);
+    let termostato = new Produto("Termostato", 40, 11);
+    let correiaPolyV = new Produto("Correia Poly-V", 30, 13);
+
+    // Guardar resultados para imprimir
+    let resultadoTexto = "";
+
+    resultadoTexto += "a) Valor total: " + bateria.valorTotal() + "\n";
+    resultadoTexto += "b) Quantidade atualizada: " + velaDeIgnicao.atualizarQuant(6) + "\n";
+    resultadoTexto += "c) " + amortecedor.verificarDisponibilidade() + "\n";
+    resultadoTexto += "d) Valor produto descontado: " + filtroDeAr.aplicarDesconto(5) + "\n";
+    resultadoTexto += "e) Preço total: " + correiaDentada.calcularPreçoTotal(5) + "\n";
+    resultadoTexto += "f) " + oleoDeMotor.verificarDesconto(5) + "\n";
+    resultadoTexto += discoDeFreio.removerEstoque(495) + "\n";
+    resultadoTexto += "h) Preço aumentado: " + pastilhaDeFreio.aumentarPrecoPorcentual(40) + "\n";
+    resultadoTexto += "i) Preço unitário: " + lampadaFarol.calcularPrecoUnitario() + "\n";
+    resultadoTexto += "j) " + liquidoDeArrefecimento.verificarEsoqMinimo(4) + "\n";
+    resultadoTexto += "k) Estoque duplicado: " + filtroDeOleo.duplicarEstoque() + "\n";
+    resultadoTexto += "l) Valor da venda da embreagem: " + embreagem.calcularValorVenda(40) + "\n";
+    resultadoTexto += "m) Valor total do estoque: " + radiador.calcularValorTotalEstoque() + "\n";
+    resultadoTexto += "n) " + palhetaDoLimpador.verificarEstoqueBaixo(12) + "\n";
+    resultadoTexto += "o) Estoque reiniciado: " + sensorDeOxigenio.reiniciarEstoque() + "\n";
+    resultadoTexto += "p) Estoque reabastecido: " + termostato.reabastecerEstoque(200) + "\n";
+    resultadoTexto += "q) Valor médio: " + carburador.calcularValorMedio() + "\n";
+    resultadoTexto += "r) Imposto calculado: " + correiaPolyV.calcularImposto(50) + "\n";
+
+    document.getElementById("resultado").textContent = resultadoTexto;
+  </script>
+</body>
+</html>
